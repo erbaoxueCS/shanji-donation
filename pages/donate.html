@@ -170,18 +170,12 @@
       height: 200px;
       margin: 0 auto 16px;
       background: #fff;
-      border: 2px dashed var(--border);
+      border: 2px solid var(--border);
       border-radius: var(--radius);
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
-    }
-
-    /* 模拟二维码的SVG */
-    .qr-sim {
-      width: 170px;
-      height: 170px;
+      overflow: hidden;
     }
 
     .qr-hint {
@@ -370,99 +364,7 @@
           <p>微信 / 支付宝均可扫描</p>
 
           <div class="qr-code-wrapper">
-            <!-- 模拟二维码图案 -->
-            <svg class="qr-sim" viewBox="0 0 170 170" xmlns="http://www.w3.org/2000/svg">
-              <rect width="170" height="170" fill="white"/>
-              <!-- 定位图案 -->
-              <rect x="10" y="10" width="50" height="50" rx="4" fill="#2c2c2c"/>
-              <rect x="16" y="16" width="38" height="38" rx="3" fill="white"/>
-              <rect x="22" y="22" width="26" height="26" rx="2" fill="#2c2c2c"/>
-
-              <rect x="110" y="10" width="50" height="50" rx="4" fill="#2c2c2c"/>
-              <rect x="116" y="16" width="38" height="38" rx="3" fill="white"/>
-              <rect x="122" y="22" width="26" height="26" rx="2" fill="#2c2c2c"/>
-
-              <rect x="10" y="110" width="50" height="50" rx="4" fill="#2c2c2c"/>
-              <rect x="16" y="116" width="38" height="38" rx="3" fill="white"/>
-              <rect x="22" y="122" width="26" height="26" rx="2" fill="#2c2c2c"/>
-
-              <!-- 数据模块 -->
-              <g fill="#2c2c2c">
-                <rect x="70" y="14" width="6" height="6"/>
-                <rect x="80" y="14" width="6" height="6"/>
-                <rect x="90" y="14" width="6" height="6"/>
-                <rect x="100" y="14" width="6" height="6"/>
-                <rect x="70" y="24" width="6" height="6"/>
-                <rect x="84" y="24" width="6" height="6"/>
-                <rect x="100" y="24" width="6" height="6"/>
-                <rect x="70" y="34" width="6" height="6"/>
-                <rect x="84" y="34" width="6" height="6"/>
-                <rect x="94" y="34" width="6" height="6"/>
-                <rect x="70" y="44" width="6" height="6"/>
-                <rect x="80" y="44" width="6" height="6"/>
-                <rect x="90" y="44" width="6" height="6"/>
-                <rect x="100" y="44" width="6" height="6"/>
-
-                <rect x="70" y="60" width="6" height="6"/>
-                <rect x="84" y="60" width="6" height="6"/>
-                <rect x="94" y="60" width="6" height="6"/>
-                <rect x="70" y="70" width="6" height="6"/>
-                <rect x="80" y="70" width="6" height="6"/>
-                <rect x="100" y="70" width="6" height="6"/>
-                <rect x="84" y="80" width="6" height="6"/>
-                <rect x="94" y="80" width="6" height="6"/>
-                <rect x="70" y="90" width="6" height="6"/>
-                <rect x="100" y="90" width="6" height="6"/>
-                <rect x="70" y="100" width="6" height="6"/>
-                <rect x="90" y="100" width="6" height="6"/>
-                <rect x="80" y="100" width="6" height="6"/>
-
-                <rect x="14" y="70" width="6" height="6"/>
-                <rect x="24" y="70" width="6" height="6"/>
-                <rect x="44" y="70" width="6" height="6"/>
-                <rect x="14" y="80" width="6" height="6"/>
-                <rect x="34" y="80" width="6" height="6"/>
-                <rect x="24" y="90" width="6" height="6"/>
-                <rect x="44" y="90" width="6" height="6"/>
-                <rect x="14" y="100" width="6" height="6"/>
-                <rect x="34" y="100" width="6" height="6"/>
-
-                <rect x="114" y="70" width="6" height="6"/>
-                <rect x="124" y="70" width="6" height="6"/>
-                <rect x="144" y="70" width="6" height="6"/>
-                <rect x="124" y="80" width="6" height="6"/>
-                <rect x="134" y="80" width="6" height="6"/>
-                <rect x="114" y="90" width="6" height="6"/>
-                <rect x="144" y="90" width="6" height="6"/>
-                <rect x="134" y="100" width="6" height="6"/>
-
-                <rect x="70" y="114" width="6" height="6"/>
-                <rect x="90" y="114" width="6" height="6"/>
-                <rect x="100" y="114" width="6" height="6"/>
-                <rect x="70" y="124" width="6" height="6"/>
-                <rect x="84" y="124" width="6" height="6"/>
-                <rect x="70" y="134" width="6" height="6"/>
-                <rect x="100" y="134" width="6" height="6"/>
-                <rect x="70" y="144" width="6" height="6"/>
-                <rect x="84" y="144" width="6" height="6"/>
-                <rect x="94" y="144" width="6" height="6"/>
-                <rect x="70" y="154" width="6" height="6"/>
-                <rect x="80" y="154" width="6" height="6"/>
-                <rect x="100" y="154" width="6" height="6"/>
-
-                <rect x="120" y="120" width="6" height="6"/>
-                <rect x="134" y="120" width="6" height="6"/>
-                <rect x="144" y="120" width="6" height="6"/>
-                <rect x="120" y="134" width="6" height="6"/>
-                <rect x="134" y="144" width="6" height="6"/>
-                <rect x="144" y="144" width="6" height="6"/>
-
-                <rect x="20" y="120" width="6" height="6"/>
-                <rect x="34" y="120" width="6" height="6"/>
-                <rect x="20" y="134" width="6" height="6"/>
-                <rect x="34" y="144" width="6" height="6"/>
-              </g>
-            </svg>
+            <img src="../assets/receiveCode.jpg" alt="收款码" style="width:100%;height:100%;object-fit:contain;">
           </div>
 
           <p class="qr-hint">请使用微信或支付宝扫描二维码完成支付</p>
@@ -554,24 +456,6 @@
         const cause = document.getElementById('causeSelect').value || '通用募捐';
 
         confirmMsg.textContent = `您捐赠的 ¥${parseFloat(amount).toLocaleString()} 将用于「${cause}」项目`;
-
-        // 保存记录
-        const name = document.getElementById('donorName').value.trim() || '匿名爱心人士';
-        const message = document.getElementById('donorMessage').value.trim() || '';
-        const record = {
-          id: 'D' + Date.now().toString(36).toUpperCase(),
-          donor: name,
-          amount: parseFloat(amount),
-          cause,
-          message,
-          time: new Date().toLocaleString('zh-CN'),
-          status: 'success'
-        };
-
-        const dbKey = 'shangi_donations';
-        const donations = JSON.parse(localStorage.getItem(dbKey) || '[]');
-        donations.unshift(record);
-        localStorage.setItem(dbKey, JSON.stringify(donations));
 
         overlay.classList.add('show');
         form.reset();
