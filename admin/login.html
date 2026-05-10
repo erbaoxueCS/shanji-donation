@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理登录 - 善集</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fdf8f5 0%, #fdf4ed 50%, #f8ece4 100%);
+      padding: 24px;
+    }
+
+    .login-container {
+      width: 420px;
+    }
+
+    .login-card {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 48px 40px;
+      box-shadow: var(--shadow-xl);
+      text-align: center;
+    }
+
+    .login-logo {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.6rem;
+      margin: 0 auto 16px;
+    }
+
+    .login-card h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .login-card .subtitle {
+      color: var(--text-light);
+      font-size: 0.88rem;
+      margin-bottom: 32px;
+    }
+
+    .login-card .form-group {
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .login-card .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+
+    .login-card .form-group input {
+      width: 100%;
+      padding: 13px 16px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-family: inherit;
+      background: var(--bg-warm);
+      transition: border-color var(--transition);
+    }
+
+    .login-card .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .login-error {
+      color: #e74c3c;
+      font-size: 0.82rem;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .login-card .btn {
+      width: 100%;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .login-hint {
+      margin-top: 24px;
+      padding: 12px;
+      background: var(--bg-warm);
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: left;
+      line-height: 1.6;
+    }
+
+    .login-hint strong {
+      color: var(--text-light);
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 20px;
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+
+    .back-link:hover {
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body class="login-page">
+
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-logo">❤</div>
+      <h2>善集管理后台</h2>
+      <p class="subtitle">请登录以查看和管理捐款数据</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label>👤 管理员账号</label>
+          <input type="text" id="username" placeholder="请输入账号" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <label>🔒 管理员密码</label>
+          <input type="password" id="password" placeholder="请输入密码" autocomplete="current-password" required>
+        </div>
+        <div class="login-error" id="loginError"></div>
+        <button type="submit" class="btn btn-primary btn-lg">登 录</button>
+      </form>
+
+      <div class="login-hint">
+        <strong>🔐 默认登录凭证：</strong><br>
+        账号：admin<br>
+        密码：shanji2026<br>
+        <em style="color:#e74c3c;">请在实际使用前修改密码！</em>
+      </div>
+    </div>
+    <div style="text-align:center;">
+      <a href="../index.html" class="back-link">← 返回首页</a>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

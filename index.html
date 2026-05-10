@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>善集 - 汇聚爱心，传递温暖</title>
+  <meta name="description" content="善集募捐平台 - 为留守儿童、贫困妇女、濒危动物提供援助。每一份善意，都是改变世界的力量。">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* 首页特有的英雄区背景 */
+    .hero-home {
+      background: linear-gradient(170deg, #fef9f6 0%, #fdf4ed 30%, #f8ece4 60%, #fdf8f5 100%);
+    }
+
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: floatUp 8s ease-in-out infinite;
+      opacity: 0.3;
+    }
+
+    @keyframes floatUp {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.2; }
+      50% { transform: translateY(-40px) scale(1.3); opacity: 0.5; }
+    }
+
+    /* 动态标语切换 */
+    .motto-rotator {
+      height: 1.5em;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: bottom;
+    }
+
+    .motto-rotator span {
+      display: block;
+      animation: mottoSlide 9s ease-in-out infinite;
+    }
+
+    @keyframes mottoSlide {
+      0%, 30% { transform: translateY(0); }
+      33%, 63% { transform: translateY(-1.5em); }
+      66%, 96% { transform: translateY(-3em); }
+      100% { transform: translateY(0); }
+    }
+
+    /* 紧急项目横幅 */
+    .urgent-banner {
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+      color: white;
+      padding: 14px 24px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.95rem;
+      position: relative;
+      z-index: 999;
+    }
+
+    .urgent-banner .pulse {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background: white;
+      border-radius: 50%;
+      margin-right: 8px;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.5); }
+    }
+
+    .urgent-banner a {
+      color: #ffeaa7;
+      margin-left: 12px;
+      text-decoration: underline;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 紧急项目横幅 -->
+  <div class="urgent-banner">
+    <span class="pulse"></span> 云南山区留守儿童冬季保暖行动正在进行中，已筹集 ¥48,200 / 目标 ¥100,000
+    <a href="pages/donate.html?cause=儿童">立即捐助 →</a>
+  </div>
+
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">❤</div>
+        善集
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">首页</a></li>
+        <li><a href="pages/children.html">留守儿童</a></li>
+        <li><a href="pages/women.html">贫困妇女</a></li>
+        <li><a href="pages/animals.html">动物保护</a></li>
+        <li><a href="pages/donate.html" class="btn-donate-nav">立即捐款</a></li>
+      </ul>
+      <button class="mobile-menu-btn" aria-label="菜单">☰</button>
+    </div>
+  </nav>
+
+  <!-- 移动端菜单 -->
+  <div class="mobile-overlay"></div>
+  <div class="mobile-menu">
+    <a href="index.html">首页</a>
+    <a href="pages/children.html">留守儿童</a>
+    <a href="pages/women.html">贫困妇女</a>
+    <a href="pages/animals.html">动物保护</a>
+    <a href="pages/donate.html">立即捐款</a>
+  </div>
+
+  <!-- 英雄区 -->
+  <section class="hero hero-home">
+    <div class="hero-bg">
+      <div class="hero-bg-gradient"></div>
+      <div class="hero-circle-1"></div>
+      <div class="hero-circle-2"></div>
+      <div class="hero-circle-3"></div>
+      <div class="hero-particles">
+        <span class="particle" style="width:12px;height:12px;background:#e8734a;top:20%;left:15%;animation-delay:0s;"></span>
+        <span class="particle" style="width:8px;height:8px;background:#f0a500;top:30%;left:75%;animation-delay:1.5s;"></span>
+        <span class="particle" style="width:10px;height:10px;background:#2d5f7c;top:60%;left:20%;animation-delay:3s;"></span>
+        <span class="particle" style="width:14px;height:14px;background:#e8734a;top:50%;left:85%;animation-delay:4.5s;"></span>
+        <span class="particle" style="width:6px;height:6px;background:#f0a500;top:15%;left:50%;animation-delay:6s;"></span>
+        <span class="particle" style="width:9px;height:9px;background:#27ae60;top:70%;left:55%;animation-delay:2s;"></span>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <span class="hero-badge">🌟 已帮助 12,860+ 个生命</span>
+      <h1>
+        每一份善意，<br>
+        都是照亮
+        <div class="motto-rotator">
+          <span>黑暗的光</span>
+          <span>寒冬的火</span>
+          <span>希望的种子</span>
+        </div>
+      </h1>
+      <p class="hero-subtitle">
+        在中国，仍有数百万留守儿童缺乏陪伴、贫困妇女面临生计困境、无数动物急需保护。
+        善集汇聚每一份微小善意，为需要帮助的生命带去温暖与希望。
+      </p>
+      <div class="hero-actions">
+        <a href="pages/donate.html" class="btn btn-primary btn-lg">💝 立即捐款</a>
+        <a href="#causes" class="btn btn-outline btn-lg">了解更多</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 统计数据 -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-number" data-target="12860">0</div>
+      <div class="stat-label">已帮助对象</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" data-target="3860000">0</div>
+      <div class="stat-label">累计善款 (元)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" data-target="5200">0</div>
+      <div class="stat-label">爱心人士</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" data-target="47">0</div>
+      <div class="stat-label">援助项目</div>
+    </div>
+  </div>
+
+  <!-- 爱心项目 -->
+  <section class="section" id="causes">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">我们的项目</span>
+        <h2 class="section-title">选择您想帮助的对象</h2>
+        <p class="section-desc">每一个项目背后，都是鲜活的生命和真实的困境。您的每一份捐助，都将直接用于改善他们的生活。</p>
+      </div>
+
+      <div class="causes-grid">
+        <!-- 留守儿童 -->
+        <div class="cause-card" onclick="location.href='pages/children.html'">
+          <div class="cause-card-image">
+            <div class="img-placeholder gradient-children">🧒</div>
+            <span class="cause-card-badge">紧急</span>
+          </div>
+          <div class="cause-card-body">
+            <h3>🏠 留守儿童关怀</h3>
+            <p>中国有超过600万留守儿童，他们长期与父母分离，缺乏关爱与教育资源。您的捐助将为他们送去书本、冬衣和温暖的陪伴。</p>
+            <div class="cause-card-stats">
+              <div class="cause-card-stat"><div class="num">3,200+</div><div class="lbl">已帮助儿童</div></div>
+              <div class="cause-card-stat"><div class="num">¥860K</div><div class="lbl">已筹集善款</div></div>
+              <div class="cause-card-stat"><div class="num">28</div><div class="lbl">覆盖学校</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 贫困妇女 -->
+        <div class="cause-card" onclick="location.href='pages/women.html'">
+          <div class="cause-card-image">
+            <div class="img-placeholder gradient-women">👩</div>
+            <span class="cause-card-badge">长期项目</span>
+          </div>
+          <div class="cause-card-body">
+            <h3>🌸 贫困妇女赋能</h3>
+            <p>偏远地区的贫困妇女往往缺乏技能培训和就业机会。我们提供手工艺培训、小额创业贷款和心理支持，帮助她们重拾生活的尊严。</p>
+            <div class="cause-card-stats">
+              <div class="cause-card-stat"><div class="num">1,850+</div><div class="lbl">已帮助妇女</div></div>
+              <div class="cause-card-stat"><div class="num">¥520K</div><div class="lbl">已筹集善款</div></div>
+              <div class="cause-card-stat"><div class="num">15</div><div class="lbl">培训站点</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 动物保护 -->
+        <div class="cause-card" onclick="location.href='pages/animals.html'">
+          <div class="cause-card-image">
+            <div class="img-placeholder gradient-animals">🐾</div>
+            <span class="cause-card-badge">环保行动</span>
+          </div>
+          <div class="cause-card-body">
+            <h3>🐕 动物与生态保护</h3>
+            <p>流浪动物、濒危物种和受损生态系统亟待保护。我们支持救助站运营、野生动物保护和栖息地修复，守护地球生命的多样性。</p>
+            <div class="cause-card-stats">
+              <div class="cause-card-stat"><div class="num">5,600+</div><div class="lbl">已救助动物</div></div>
+              <div class="cause-card-stat"><div class="num">¥390K</div><div class="lbl">已筹集善款</div></div>
+              <div class="cause-card-stat"><div class="num">12</div><div class="lbl">合作救助站</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 如何帮助 -->
+  <section class="section" style="background: var(--white);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">参与方式</span>
+        <h2 class="section-title">您可以选择多种方式参与</h2>
+        <p class="section-desc">每一份力量都值得被珍视，无论是捐款、物资还是志愿服务，都能为这个世界带来改变。</p>
+      </div>
+
+      <div class="how-help-grid">
+        <div class="help-card">
+          <div class="help-card-icon warm">💰</div>
+          <h4>在线捐款</h4>
+          <p>扫描二维码或通过微信/支付宝捐赠，善款直达受助对象，每笔捐赠均可追踪。</p>
+        </div>
+        <div class="help-card">
+          <div class="help-card-icon cool">📦</div>
+          <h4>物资捐赠</h4>
+          <p>捐赠衣物、书籍、学习用品等物资，我们将统一整理并运送至有需要的地区。</p>
+        </div>
+        <div class="help-card">
+          <div class="help-card-icon gold">🤝</div>
+          <h4>志愿服务</h4>
+          <p>加入我们的志愿者团队，亲身参与到支教、探访、救助等一线活动中。</p>
+        </div>
+        <div class="help-card">
+          <div class="help-card-icon green">📢</div>
+          <h4>传播分享</h4>
+          <p>将项目转发给更多的人，让爱心传递得更远。每一次分享都可能带来新的希望。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 感人故事 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">爱心故事</span>
+        <h2 class="section-title">他们因您的善意而改变</h2>
+        <p class="section-desc">真实的改变正在发生，以下是受到帮助的人们和动物的故事。</p>
+      </div>
+
+      <div class="stories-grid">
+        <div class="story-card">
+          <p>收到新书包和冬衣的那天，小燕在电话里对远方的妈妈说："妈妈，有好多好心人关心我，我不觉得孤单了。"</p>
+          <div class="story-author">
+            <div class="story-avatar">👧</div>
+            <div><strong>小燕</strong><span>贵州毕节 · 10岁留守儿童</span></div>
+          </div>
+        </div>
+        <div class="story-card">
+          <p>通过手工艺培训，我学会了制作苗族刺绣产品。现在我每月能挣2000多元，可以供孩子上学了。这是我人生第一次觉得自己有价值。</p>
+          <div class="story-author">
+            <div class="story-avatar">👩‍🦰</div>
+            <div><strong>阿依古丽</strong><span>新疆喀什 · 手工艺人</span></div>
+          </div>
+        </div>
+        <div class="story-card">
+          <p>小黑被救助时浑身是伤，几乎放弃生存。经过三个月的治疗和关爱，它重新信任了人类，现在已经被一个温暖的家庭领养。</p>
+          <div class="story-author">
+            <div class="story-avatar">🐕</div>
+            <div><strong>小黑</strong><span>成都 · 被救助流浪狗</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 号召行动 -->
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2>准备好了吗？<br>成为改变的一部分</h2>
+      <p>无论金额大小，您的每一份捐助都将送达需要帮助的人手中。善款使用全程透明、可追溯。</p>
+      <a href="pages/donate.html" class="btn btn-primary btn-lg">💝 现在就开始捐赠</a>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>❤ 善集</h3>
+        <p>善集是一个致力于连接爱心人士与需要帮助的生命的募捐平台。我们坚持透明、高效、有温度的理念，让每一份善意都能落到实处。</p>
+      </div>
+      <div class="footer-links">
+        <h4>项目</h4>
+        <ul>
+          <li><a href="pages/children.html">留守儿童关怀</a></li>
+          <li><a href="pages/women.html">贫困妇女赋能</a></li>
+          <li><a href="pages/animals.html">动物与生态保护</a></li>
+          <li><a href="pages/donate.html">在线捐款</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>关于</h4>
+        <ul>
+          <li><a href="#">关于我们</a></li>
+          <li><a href="#">善款公示</a></li>
+          <li><a href="#">联系方式</a></li>
+          <li><a href="admin/login.html">管理后台</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 善集 ShanJi.org — 汇聚爱心，传递温暖。本站为示范项目。</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

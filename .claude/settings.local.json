@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "PowerShell(npm *)",
+      "PowerShell(npx netlify deploy --prod --dir=. --message=\"demo deploy\")",
+      "PowerShell(npx netlify login)",
+      "PowerShell(git config *)",
+      "PowerShell(git init *)",
+      "PowerShell(git *)"
+    ]
+  }
+}

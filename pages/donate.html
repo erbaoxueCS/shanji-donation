@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>在线捐款 - 善集</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .donate-page-wrapper {
+      background: linear-gradient(180deg, #fdf8f5 0%, #ffffff 100%);
+    }
+
+    .donate-grid {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 40px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .donate-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .donate-form-section {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow);
+    }
+
+    .donate-form-section h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .donate-form-section .subtitle {
+      color: var(--text-light);
+      font-size: 0.9rem;
+      margin-bottom: 28px;
+    }
+
+    .amount-options {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .amount-btn {
+      padding: 14px 8px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-warm);
+      cursor: pointer;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-align: center;
+      transition: all var(--transition);
+      font-family: inherit;
+    }
+
+    .amount-btn:hover {
+      border-color: var(--primary-light);
+    }
+
+    .amount-btn.selected {
+      border-color: var(--primary);
+      background: rgba(232, 115, 74, 0.08);
+      color: var(--primary);
+    }
+
+    .amount-custom {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 1rem;
+      background: var(--bg-warm);
+      font-family: inherit;
+      transition: border-color var(--transition);
+    }
+
+    .amount-custom:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .cause-select {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 1rem;
+      background: var(--bg-warm);
+      cursor: pointer;
+      font-family: inherit;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M6 8L1 3h10z' fill='%23999'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-family: inherit;
+      background: var(--bg-warm);
+      transition: border-color var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .qr-sidebar {
+      position: sticky;
+      top: 100px;
+    }
+
+    .qr-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .qr-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .qr-card > p {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-bottom: 20px;
+    }
+
+    .qr-code-wrapper {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 16px;
+      background: #fff;
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* 模拟二维码的SVG */
+    .qr-sim {
+      width: 170px;
+      height: 170px;
+    }
+
+    .qr-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .payment-methods {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-top: 12px;
+    }
+
+    .payment-method {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 600;
+    }
+
+    .qr-note-box {
+      background: var(--accent-light);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: #b87a00;
+      text-align: left;
+      line-height: 1.6;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 480px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .amount-options {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* 捐助弹窗确认 */
+    .confirm-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .confirm-overlay.show {
+      display: flex;
+    }
+
+    .confirm-dialog {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      text-align: center;
+      max-width: 420px;
+      width: 90%;
+      box-shadow: var(--shadow-xl);
+    }
+
+    .confirm-dialog .icon {
+      font-size: 3rem;
+      margin-bottom: 16px;
+    }
+
+    .confirm-dialog h3 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .confirm-dialog p {
+      color: var(--text-light);
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
+
+    .confirm-dialog .btn {
+      margin: 4px;
+    }
+  </style>
+</head>
+<body class="donate-page-wrapper">
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="logo">
+        <div class="logo-icon">❤</div>
+        善集
+      </a>
+      <ul class="nav-links">
+        <li><a href="../index.html">首页</a></li>
+        <li><a href="children.html">留守儿童</a></li>
+        <li><a href="women.html">贫困妇女</a></li>
+        <li><a href="animals.html">动物保护</a></li>
+        <li><a href="donate.html" class="btn-donate-nav active">立即捐款</a></li>
+      </ul>
+      <button class="mobile-menu-btn" aria-label="菜单">☰</button>
+    </div>
+  </nav>
+
+  <div class="mobile-overlay"></div>
+  <div class="mobile-menu">
+    <a href="../index.html">首页</a>
+    <a href="children.html">留守儿童</a>
+    <a href="women.html">贫困妇女</a>
+    <a href="animals.html">动物保护</a>
+    <a href="donate.html">立即捐款</a>
+  </div>
+
+  <div class="donate-page" style="padding-top:100px;">
+    <div class="donate-header">
+      <h1>💝 在线捐款</h1>
+      <p>您的每一份心意，都会成为他人生命中的一束光</p>
+    </div>
+
+    <div class="donate-grid">
+      <!-- 左侧：捐款表单 -->
+      <div class="donate-form-section">
+        <h2>填写捐款信息</h2>
+        <p class="subtitle">请填写以下信息，我们将在收到善款后为您记录并反馈使用情况</p>
+
+        <form id="donateForm">
+          <div class="form-group">
+            <label>🎯 捐助项目</label>
+            <select class="cause-select" id="causeSelect">
+              <option value="">请选择捐助项目</option>
+              <option value="留守儿童关怀">🏠 留守儿童关怀</option>
+              <option value="贫困妇女赋能">🌸 贫困妇女赋能</option>
+              <option value="动物与生态保护">🐾 动物与生态保护</option>
+              <option value="通用募捐">❤ 通用募捐（由平台按需分配）</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>💰 捐款金额</label>
+            <div class="amount-options">
+              <button type="button" class="amount-btn" data-amount="50">¥50</button>
+              <button type="button" class="amount-btn" data-amount="100">¥100</button>
+              <button type="button" class="amount-btn selected" data-amount="200">¥200</button>
+              <button type="button" class="amount-btn" data-amount="500">¥500</button>
+            </div>
+            <input type="number" class="amount-custom" placeholder="或输入其他金额（元）" min="1" step="any">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>👤 您的称呼</label>
+              <input type="text" id="donorName" placeholder="您的姓名（选填）">
+            </div>
+            <div class="form-group">
+              <label>📧 电子邮箱</label>
+              <input type="email" id="donorEmail" placeholder="用于接收捐赠反馈（选填）">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>💬 爱心留言</label>
+            <textarea id="donorMessage" placeholder="写下您想对受助者说的话...（选填）"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;">
+            💝 确认捐款
+          </button>
+        </form>
+      </div>
+
+      <!-- 右侧：二维码支付 -->
+      <div class="qr-sidebar">
+        <div class="qr-card">
+          <h3>📱 扫码支付</h3>
+          <p>微信 / 支付宝均可扫描</p>
+
+          <div class="qr-code-wrapper">
+            <!-- 模拟二维码图案 -->
+            <svg class="qr-sim" viewBox="0 0 170 170" xmlns="http://www.w3.org/2000/svg">
+              <rect width="170" height="170" fill="white"/>
+              <!-- 定位图案 -->
+              <rect x="10" y="10" width="50" height="50" rx="4" fill="#2c2c2c"/>
+              <rect x="16" y="16" width="38" height="38" rx="3" fill="white"/>
+              <rect x="22" y="22" width="26" height="26" rx="2" fill="#2c2c2c"/>
+
+              <rect x="110" y="10" width="50" height="50" rx="4" fill="#2c2c2c"/>
+              <rect x="116" y="16" width="38" height="38" rx="3" fill="white"/>
+              <rect x="122" y="22" width="26" height="26" rx="2" fill="#2c2c2c"/>
+
+              <rect x="10" y="110" width="50" height="50" rx="4" fill="#2c2c2c"/>
+              <rect x="16" y="116" width="38" height="38" rx="3" fill="white"/>
+              <rect x="22" y="122" width="26" height="26" rx="2" fill="#2c2c2c"/>
+
+              <!-- 数据模块 -->
+              <g fill="#2c2c2c">
+                <rect x="70" y="14" width="6" height="6"/>
+                <rect x="80" y="14" width="6" height="6"/>
+                <rect x="90" y="14" width="6" height="6"/>
+                <rect x="100" y="14" width="6" height="6"/>
+                <rect x="70" y="24" width="6" height="6"/>
+                <rect x="84" y="24" width="6" height="6"/>
+                <rect x="100" y="24" width="6" height="6"/>
+                <rect x="70" y="34" width="6" height="6"/>
+                <rect x="84" y="34" width="6" height="6"/>
+                <rect x="94" y="34" width="6" height="6"/>
+                <rect x="70" y="44" width="6" height="6"/>
+                <rect x="80" y="44" width="6" height="6"/>
+                <rect x="90" y="44" width="6" height="6"/>
+                <rect x="100" y="44" width="6" height="6"/>
+
+                <rect x="70" y="60" width="6" height="6"/>
+                <rect x="84" y="60" width="6" height="6"/>
+                <rect x="94" y="60" width="6" height="6"/>
+                <rect x="70" y="70" width="6" height="6"/>
+                <rect x="80" y="70" width="6" height="6"/>
+                <rect x="100" y="70" width="6" height="6"/>
+                <rect x="84" y="80" width="6" height="6"/>
+                <rect x="94" y="80" width="6" height="6"/>
+                <rect x="70" y="90" width="6" height="6"/>
+                <rect x="100" y="90" width="6" height="6"/>
+                <rect x="70" y="100" width="6" height="6"/>
+                <rect x="90" y="100" width="6" height="6"/>
+                <rect x="80" y="100" width="6" height="6"/>
+
+                <rect x="14" y="70" width="6" height="6"/>
+                <rect x="24" y="70" width="6" height="6"/>
+                <rect x="44" y="70" width="6" height="6"/>
+                <rect x="14" y="80" width="6" height="6"/>
+                <rect x="34" y="80" width="6" height="6"/>
+                <rect x="24" y="90" width="6" height="6"/>
+                <rect x="44" y="90" width="6" height="6"/>
+                <rect x="14" y="100" width="6" height="6"/>
+                <rect x="34" y="100" width="6" height="6"/>
+
+                <rect x="114" y="70" width="6" height="6"/>
+                <rect x="124" y="70" width="6" height="6"/>
+                <rect x="144" y="70" width="6" height="6"/>
+                <rect x="124" y="80" width="6" height="6"/>
+                <rect x="134" y="80" width="6" height="6"/>
+                <rect x="114" y="90" width="6" height="6"/>
+                <rect x="144" y="90" width="6" height="6"/>
+                <rect x="134" y="100" width="6" height="6"/>
+
+                <rect x="70" y="114" width="6" height="6"/>
+                <rect x="90" y="114" width="6" height="6"/>
+                <rect x="100" y="114" width="6" height="6"/>
+                <rect x="70" y="124" width="6" height="6"/>
+                <rect x="84" y="124" width="6" height="6"/>
+                <rect x="70" y="134" width="6" height="6"/>
+                <rect x="100" y="134" width="6" height="6"/>
+                <rect x="70" y="144" width="6" height="6"/>
+                <rect x="84" y="144" width="6" height="6"/>
+                <rect x="94" y="144" width="6" height="6"/>
+                <rect x="70" y="154" width="6" height="6"/>
+                <rect x="80" y="154" width="6" height="6"/>
+                <rect x="100" y="154" width="6" height="6"/>
+
+                <rect x="120" y="120" width="6" height="6"/>
+                <rect x="134" y="120" width="6" height="6"/>
+                <rect x="144" y="120" width="6" height="6"/>
+                <rect x="120" y="134" width="6" height="6"/>
+                <rect x="134" y="144" width="6" height="6"/>
+                <rect x="144" y="144" width="6" height="6"/>
+
+                <rect x="20" y="120" width="6" height="6"/>
+                <rect x="34" y="120" width="6" height="6"/>
+                <rect x="20" y="134" width="6" height="6"/>
+                <rect x="34" y="144" width="6" height="6"/>
+              </g>
+            </svg>
+          </div>
+
+          <p class="qr-hint">请使用微信或支付宝扫描二维码完成支付</p>
+
+          <div class="payment-methods">
+            <span class="payment-method">💚 微信支付</span>
+            <span class="payment-method">💙 支付宝</span>
+          </div>
+
+          <div class="qr-note-box">
+            💡 <strong>温馨提示：</strong>请先在本页面填写捐款信息并点击"确认捐款"，然后将捐款金额通过扫码支付。我们会在收到款项后为您生成捐赠记录。
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 确认弹窗 -->
+  <div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-dialog">
+      <div class="icon">💝</div>
+      <h3>感谢您的爱心！</h3>
+      <p id="confirmMsg">您捐赠的 ¥200 将用于留守儿童关怀项目</p>
+      <p style="font-size:0.85rem;color:var(--text-muted);">善款记录已生成，请扫描右侧二维码完成支付</p>
+      <button class="btn btn-primary" onclick="document.getElementById('confirmOverlay').classList.remove('show')">
+        我知道了
+      </button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>❤ 善集</h3>
+        <p>汇聚爱心，传递温暖。让每一份善意都能落到实处。</p>
+      </div>
+      <div class="footer-links">
+        <h4>项目</h4>
+        <ul>
+          <li><a href="children.html">留守儿童关怀</a></li>
+          <li><a href="women.html">贫困妇女赋能</a></li>
+          <li><a href="animals.html">动物与生态保护</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>关于</h4>
+        <ul>
+          <li><a href="#">善款公示</a></li>
+          <li><a href="../admin/login.html">管理后台</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 善集 ShanJi.org</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    // 处理URL参数中的预设项目
+    (function() {
+      const params = new URLSearchParams(window.location.search);
+      const cause = params.get('cause');
+      if (cause) {
+        const select = document.getElementById('causeSelect');
+        if (select) {
+          const options = select.querySelectorAll('option');
+          options.forEach(opt => {
+            if (opt.value.includes(cause)) {
+              opt.selected = true;
+            }
+          });
+        }
+      }
+    })();
+
+    // 覆盖捐款提交逻辑以显示确认弹窗
+    (function() {
+      const form = document.getElementById('donateForm');
+      const overlay = document.getElementById('confirmOverlay');
+      const confirmMsg = document.getElementById('confirmMsg');
+      if (!form || !overlay || !confirmMsg) return;
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const amountBtn = document.querySelector('.amount-btn.selected');
+        const amountCustom = document.querySelector('.amount-custom').value;
+        const amount = amountCustom || (amountBtn ? amountBtn.dataset.amount : '0');
+        const cause = document.getElementById('causeSelect').value || '通用募捐';
+
+        confirmMsg.textContent = `您捐赠的 ¥${parseFloat(amount).toLocaleString()} 将用于「${cause}」项目`;
+
+        // 保存记录
+        const name = document.getElementById('donorName').value.trim() || '匿名爱心人士';
+        const message = document.getElementById('donorMessage').value.trim() || '';
+        const record = {
+          id: 'D' + Date.now().toString(36).toUpperCase(),
+          donor: name,
+          amount: parseFloat(amount),
+          cause,
+          message,
+          time: new Date().toLocaleString('zh-CN'),
+          status: 'success'
+        };
+
+        const dbKey = 'shangi_donations';
+        const donations = JSON.parse(localStorage.getItem(dbKey) || '[]');
+        donations.unshift(record);
+        localStorage.setItem(dbKey, JSON.stringify(donations));
+
+        overlay.classList.add('show');
+        form.reset();
+        document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+      });
+    })();
+  </script>
+</body>
+</html>

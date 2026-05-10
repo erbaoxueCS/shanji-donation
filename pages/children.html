@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>留守儿童关怀 - 善集</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .children-hero {
+      background: linear-gradient(170deg, #ffecd2 0%, #fcb69f 40%, #fdf8f5 100%);
+    }
+    .children-hero .hero-circle-1 {
+      background: radial-gradient(circle, rgba(252, 182, 159, 0.3), transparent 70%);
+      bottom: -80px;
+      right: -100px;
+      top: auto;
+    }
+    .gradient-kids-1 { background: linear-gradient(135deg, #ffecd2, #fcb69f); }
+    .gradient-kids-2 { background: linear-gradient(135deg, #ff9a9e, #fecfef); }
+    .gradient-kids-3 { background: linear-gradient(135deg, #fad0c4, #ffd1ff); }
+    .impact-number { font-size: 3rem; font-weight: 800; color: #e8734a; }
+
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+      margin: 32px 0;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 14px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--border);
+      border-radius: 2px;
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 32px;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -34px;
+      top: 4px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid white;
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+    .timeline-item h4 {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .timeline-item p {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="logo">
+        <div class="logo-icon">❤</div>
+        善集
+      </a>
+      <ul class="nav-links">
+        <li><a href="../index.html">首页</a></li>
+        <li><a href="children.html" class="active">留守儿童</a></li>
+        <li><a href="women.html">贫困妇女</a></li>
+        <li><a href="animals.html">动物保护</a></li>
+        <li><a href="donate.html" class="btn-donate-nav">立即捐款</a></li>
+      </ul>
+      <button class="mobile-menu-btn" aria-label="菜单">☰</button>
+    </div>
+  </nav>
+
+  <div class="mobile-overlay"></div>
+  <div class="mobile-menu">
+    <a href="../index.html">首页</a>
+    <a href="children.html">留守儿童</a>
+    <a href="women.html">贫困妇女</a>
+    <a href="animals.html">动物保护</a>
+    <a href="donate.html">立即捐款</a>
+  </div>
+
+  <!-- 页面英雄区 -->
+  <section class="page-hero children-hero">
+    <div class="hero-bg">
+      <div class="hero-circle-1"></div>
+    </div>
+    <div class="page-hero-content" style="position:relative;z-index:1;">
+      <span class="page-hero-badge" style="background:rgba(0,0,0,0.5);color:white;">🏠 儿童关怀</span>
+      <h1>守护每一个<br>等待陪伴的童年</h1>
+      <p>在中国偏远山区，数以百万计的孩子在父母远赴他乡打工的日子里独自成长。他们渴望的不仅是温饱，更是一个温暖的拥抱、一本崭新的书本、一个能看到未来的机会。</p>
+      <a href="donate.html?cause=儿童" class="btn btn-primary btn-lg" style="margin-top:24px;">💝 捐助留守儿童</a>
+    </div>
+  </section>
+
+  <!-- 现状 -->
+  <section class="content-section">
+    <div class="container">
+      <h2>📊 他们面临的困境</h2>
+      <p>据最新统计，中国农村留守儿童数量超过 <strong>600万</strong>。这些孩子常年与父母分离，由祖父母或其他亲属照料，面临着情感缺失、教育资源不足、安全隐患等多重挑战。</p>
+
+      <div class="info-cards">
+        <div class="info-card">
+          <div class="icon">🏚️</div>
+          <h4>居住环境简陋</h4>
+          <p>许多留守儿童住在年久失修的农舍，冬天缺乏取暖设施</p>
+        </div>
+        <div class="info-card">
+          <div class="icon">📚</div>
+          <h4>教育资源匮乏</h4>
+          <p>学校距离远、师资不足，课外读物和学习用品极度短缺</p>
+        </div>
+        <div class="info-card">
+          <div class="icon">💔</div>
+          <h4>情感陪伴缺失</h4>
+          <p>长期与父母分离，60%以上的留守儿童存在不同程度的心理问题</p>
+        </div>
+        <div class="info-card">
+          <div class="icon">🍽️</div>
+          <h4>营养状况不佳</h4>
+          <p>因经济条件限制和老人照料能力有限，营养不良问题较为普遍</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 我们可以做什么 -->
+  <section class="content-section alt">
+    <div class="container">
+      <h2>💡 我们可以为他们做什么</h2>
+      <p>善集联合多家公益组织，为留守儿童提供全方位的关怀与支持：</p>
+
+      <ul class="help-list">
+        <li><strong>温暖包计划：</strong>每年冬季为孩子们送去棉衣、棉鞋、围巾等御寒物资</li>
+        <li><strong>书桌行动：</strong>为留守儿童家庭安装学习书桌和台灯，改善学习条件</li>
+        <li><strong>远程陪伴：</strong>组织志愿者通过视频连线为孩子们提供学业辅导和心灵陪伴</li>
+        <li><strong>夏令营：</strong>寒暑假组织城市探索夏令营，开阔孩子们的视野</li>
+        <li><strong>心理关爱：</strong>专业心理咨询师为孩子们提供心理评估和情感支持</li>
+        <li><strong>营养午餐：</strong>为条件恶劣的学校提供营养午餐补贴</li>
+      </ul>
+
+      <div class="image-showcase">
+        <div class="showcase-item">
+          <div class="showcase-img gradient-kids-1">🎒</div>
+          <div class="showcase-caption">
+            <h4>温暖包发放现场</h4>
+            <p>2025年冬天，我们在贵州、云南等地发放了3200个温暖包</p>
+          </div>
+        </div>
+        <div class="showcase-item">
+          <div class="showcase-img gradient-kids-2">📖</div>
+          <div class="showcase-caption">
+            <h4>书桌行动</h4>
+            <p>为留守儿童安装一张书桌、一盏台灯，就是点亮一个未来</p>
+          </div>
+        </div>
+        <div class="showcase-item">
+          <div class="showcase-img gradient-kids-3">🌈</div>
+          <div class="showcase-caption">
+            <h4>暑期夏令营</h4>
+            <p>带孩子们走出大山，看看更大的世界</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 您的捐助将如何改变 -->
+  <section class="content-section">
+    <div class="container">
+      <h2>🎯 您的善意将如何落地</h2>
+      <p>我们确保每一笔善款都有清晰的去向，捐助过程全程透明：</p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <h4>第1步：收到您的善款</h4>
+          <p>您通过平台捐款后，系统将自动记录并生成唯一的捐助编号，您可随时查看。</p>
+        </div>
+        <div class="timeline-item">
+          <h4>第2步：采购物资 / 安排服务</h4>
+          <p>善集团队根据各地区的需求清单，统一采购物资或安排心理辅导、夏令营等服务。</p>
+        </div>
+        <div class="timeline-item">
+          <h4>第3步：送达孩子手中</h4>
+          <p>通过当地志愿者和合作学校，将物资和服务直接送到留守儿童身边。</p>
+        </div>
+        <div class="timeline-item">
+          <h4>第4步：反馈与公示</h4>
+          <p>我们将在平台上公示发放现场照片和善款使用明细，确保透明可追溯。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 行动号召 -->
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2>每个孩子<br>都值得被温柔以待</h2>
+      <p>每月100元，就能为一个留守儿童提供一学期的营养午餐和课外读物。</p>
+      <a href="donate.html?cause=儿童" class="btn btn-primary btn-lg">💝 现在伸出援手</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>❤ 善集</h3>
+        <p>汇聚爱心，传递温暖。让每一份善意都能落到实处。</p>
+      </div>
+      <div class="footer-links">
+        <h4>项目</h4>
+        <ul>
+          <li><a href="children.html">留守儿童关怀</a></li>
+          <li><a href="women.html">贫困妇女赋能</a></li>
+          <li><a href="animals.html">动物与生态保护</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>关于</h4>
+        <ul>
+          <li><a href="#">善款公示</a></li>
+          <li><a href="../admin/login.html">管理后台</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 善集 ShanJi.org</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

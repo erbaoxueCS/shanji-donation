@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>动物与生态保护 - 善集</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .animals-hero {
+      background: linear-gradient(170deg, #d4fc7915 0%, #96e6a120 40%, #fdf8f5 100%);
+    }
+    .animals-hero .hero-circle-1 {
+      background: radial-gradient(circle, rgba(132, 250, 176, 0.25), transparent 70%);
+      bottom: -80px;
+      right: -100px;
+      top: auto;
+    }
+    .gradient-animal-1 { background: linear-gradient(135deg, #d4fc79, #96e6a1); }
+    .gradient-animal-2 { background: linear-gradient(135deg, #84fab0, #8fd3f4); }
+    .gradient-animal-3 { background: linear-gradient(135deg, #a1c4fd, #c2e9fb); }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 20px;
+      margin: 32px 0;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-card .big-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #27ae60;
+    }
+
+    .stat-card .desc {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="logo">
+        <div class="logo-icon">❤</div>
+        善集
+      </a>
+      <ul class="nav-links">
+        <li><a href="../index.html">首页</a></li>
+        <li><a href="children.html">留守儿童</a></li>
+        <li><a href="women.html">贫困妇女</a></li>
+        <li><a href="animals.html" class="active">动物保护</a></li>
+        <li><a href="donate.html" class="btn-donate-nav">立即捐款</a></li>
+      </ul>
+      <button class="mobile-menu-btn" aria-label="菜单">☰</button>
+    </div>
+  </nav>
+
+  <div class="mobile-overlay"></div>
+  <div class="mobile-menu">
+    <a href="../index.html">首页</a>
+    <a href="children.html">留守儿童</a>
+    <a href="women.html">贫困妇女</a>
+    <a href="animals.html">动物保护</a>
+    <a href="donate.html">立即捐款</a>
+  </div>
+
+  <!-- 页面英雄区 -->
+  <section class="page-hero animals-hero">
+    <div class="hero-bg">
+      <div class="hero-circle-1"></div>
+    </div>
+    <div class="page-hero-content" style="position:relative;z-index:1;">
+      <span class="page-hero-badge" style="background:rgba(39,174,96,0.15);color:#27ae60;">🐾 动物保护</span>
+      <h1>守护那些<br>不会说话的生命</h1>
+      <p>每年有数以万计的流浪动物在城市中艰难求生，同时众多野生动物因栖息地破坏而濒临灭绝。每一个生命都值得被尊重和保护。</p>
+      <a href="donate.html?cause=动物" class="btn btn-primary btn-lg" style="margin-top:24px;">💝 捐助动物保护</a>
+    </div>
+  </section>
+
+  <!-- 现状 -->
+  <section class="content-section">
+    <div class="container">
+      <h2>📊 动物保护现状</h2>
+      <p>中国的动物保护事业仍面临巨大挑战。从城市中的流浪动物到深山中的濒危物种，无数生命正在等待我们的关注和行动：</p>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="big-num">4000万+</div>
+          <div class="desc">全国流浪动物数量</div>
+        </div>
+        <div class="stat-card">
+          <div class="big-num">500+</div>
+          <div class="desc">濒危脊椎动物物种</div>
+        </div>
+        <div class="stat-card">
+          <div class="big-num">1.8%</div>
+          <div class="desc">流浪动物领养率</div>
+        </div>
+        <div class="stat-card">
+          <div class="big-num">67%</div>
+          <div class="desc">栖息地已退化</div>
+        </div>
+      </div>
+
+      <div class="info-cards">
+        <div class="info-card">
+          <div class="icon">🐕</div>
+          <h4>流浪动物泛滥</h4>
+          <p>城市流浪猫狗数量庞大，大多数面临饥饿、疾病和意外伤害的威胁</p>
+        </div>
+        <div class="info-card">
+          <div class="icon">🏔️</div>
+          <h4>栖息地丧失</h4>
+          <p>城市扩张和资源开发导致大量野生动物栖息地被破坏和碎片化</p>
+        </div>
+        <div class="info-card">
+          <div class="icon">🦏</div>
+          <h4>偷猎与非法贸易</h4>
+          <p>穿山甲、雪豹等珍稀动物仍遭受非法捕猎和贸易的威胁</p>
+        </div>
+        <div class="info-card">
+          <div class="icon">🏥</div>
+          <h4>救助资源不足</h4>
+          <p>全国动物救助站数量有限，多数面临人力、资金和场地短缺的问题</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 我们可以做什么 -->
+  <section class="content-section alt">
+    <div class="container">
+      <h2>💡 我们的保护行动</h2>
+      <p>善集联合多家动物保护组织，从流浪动物救助、野生动物保护、生态教育三个维度开展行动：</p>
+
+      <ul class="help-list">
+        <li><strong>TNR计划（捕捉-绝育-放归）：</strong>为流浪猫狗提供绝育手术，从源头控制流浪动物数量</li>
+        <li><strong>救助站支持：</strong>为全国各地动物救助站提供粮食、药品和运营资金</li>
+        <li><strong>领养推广：</strong>搭建线上领养平台，帮助流浪动物找到温暖的家</li>
+        <li><strong>野生动物保护：</strong>支持反盗猎巡逻、栖息地修复和物种监测项目</li>
+        <li><strong>生态教育：</strong>走进学校和社区，培养下一代的动物保护和生态意识</li>
+        <li><strong>紧急救援：</strong>对遭受虐待、受伤或处于危险中的动物实施紧急救援</li>
+      </ul>
+
+      <div class="image-showcase">
+        <div class="showcase-item">
+          <div class="showcase-img gradient-animal-1">🐱</div>
+          <div class="showcase-caption">
+            <h4>TNR 行动现场</h4>
+            <p>志愿者在社区开展流浪猫TNR，2025年已完成3800余例</p>
+          </div>
+        </div>
+        <div class="showcase-item">
+          <div class="showcase-img gradient-animal-2">🦅</div>
+          <div class="showcase-caption">
+            <h4>野生动物救助</h4>
+            <p>救助受伤的草原雕，康复后成功放归自然</p>
+          </div>
+        </div>
+        <div class="showcase-item">
+          <div class="showcase-img gradient-animal-3">🏠</div>
+          <div class="showcase-caption">
+            <h4>领养日活动</h4>
+            <p>每月举办的线下领养日，帮助流浪动物找到新家</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 捐助的影响 -->
+  <section class="content-section">
+    <div class="container">
+      <h2>🎯 您的捐助将如何帮助它们</h2>
+
+      <ul class="help-list">
+        <li><strong>¥50：</strong>为一只流浪猫提供一次绝育手术</li>
+        <li><strong>¥100：</strong>为一个救助站的10只流浪狗提供一周口粮</li>
+        <li><strong>¥200：</strong>为一只受伤的野生动物提供一次全面体检和治疗</li>
+        <li><strong>¥500：</strong>支持一次社区TNR行动，覆盖约20只流浪猫</li>
+        <li><strong>¥1,000：</strong>资助一名反盗猎巡逻员一个月的巡护工作</li>
+        <li><strong>¥2,000：</strong>为一个救助站提供一个月的药品供应</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta-section" style="background: linear-gradient(135deg, #27ae60, #1e8449);">
+    <div class="cta-content">
+      <h2>每一个生命<br>都值得被温柔对待</h2>
+      <p>它们不会说话，但您的善意它们一定能感受到。</p>
+      <a href="donate.html?cause=动物" class="btn btn-primary btn-lg">💝 现在伸出援手</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>❤ 善集</h3>
+        <p>汇聚爱心，传递温暖。让每一份善意都能落到实处。</p>
+      </div>
+      <div class="footer-links">
+        <h4>项目</h4>
+        <ul>
+          <li><a href="children.html">留守儿童关怀</a></li>
+          <li><a href="women.html">贫困妇女赋能</a></li>
+          <li><a href="animals.html">动物与生态保护</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>关于</h4>
+        <ul>
+          <li><a href="#">善款公示</a></li>
+          <li><a href="../admin/login.html">管理后台</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 善集 ShanJi.org</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
